@@ -17,7 +17,7 @@ npm run studio
 npm run render
 ```
 
-The rendered MP4 is written to `out/our-little-universe-intro.mp4`.
+The rendered MP4 is written to `out/our-little-universe-anniversary-intro.mp4`.
 
 ## GitHub Actions
 
