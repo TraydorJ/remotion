@@ -1,0 +1,43 @@
+name: Render anniversary intro
+
+on:
+  push:
+    branches:
+      - anniversary-intro/first-cut
+    paths:
+      - "anniversary-intro/**"
+      - ".github/workflows/anniversary-intro-render.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: anniversary-intro
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: anniversary-intro/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Render MP4
+        run: npm run render
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: our-little-universe-anniversary-intro
+          path: anniversary-intro/out/our-little-universe-intro.mp4
+          if-no-files-found: error
+          retention-days: 14
