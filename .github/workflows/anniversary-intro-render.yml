@@ -3,7 +3,7 @@ name: Render anniversary intro
 on:
   push:
     branches:
-      - anniversary-intro/first-cut
+      - anniversary-intro/fairytale-hybrid
     paths:
       - "anniversary-intro/**"
       - ".github/workflows/anniversary-intro-render.yml"
@@ -32,12 +32,14 @@ jobs:
           cache-dependency-path: anniversary-intro/package.json
       - name: Install dependencies
         run: npm install
+      - name: Typecheck
+        run: npx tsc --noEmit
       - name: Render MP4
         run: npm run render
       - name: Upload rendered MP4
         uses: actions/upload-artifact@v4
         with:
-          name: our-little-universe-anniversary-intro
+          name: our-little-universe-fairytale-intro
           path: anniversary-intro/out/our-little-universe-intro.mp4
           if-no-files-found: error
           retention-days: 14
